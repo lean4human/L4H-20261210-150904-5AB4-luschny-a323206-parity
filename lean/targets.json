@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150904-5AB4-luschny-a323206-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For nonnegative integers \\(n,k\\), define the entry of the OEIS A323206 array by the terminating sum\n\n\\[\nA(n,k)=\\sum_{j=0}^{k}\\frac{(-k)_j(k+1)_j}{(-k-1)_j\\,j!}\\,n^j,\n\\qquad\n(x)_j=\\prod_{t=0}^{j-1}(x+t).\n\\]\n\nProve that for every such pair there is an integer \\(a\\) with \\(a=A(n,k)\\). This integer is odd if and only if \\(n\\) is even, or \\(n\\) is odd and \\(k+2=2^e\\) for some positive integer \\(e\\).",
+          "title": "Luschny’s hypergeometric array parity conjecture (OEIS A323206)",
+          "value": "The conjecture classifies all odd entries of the two-parameter array. The Lean target makes the integer value explicit and includes both zero boundaries."
+        },
+        "zh": {
+          "statement": "对非负整数 \\(n,k\\)，用下列有限和定义 OEIS A323206 阵列的元素\n\n\\[\nA(n,k)=\\sum_{j=0}^{k}\\frac{(-k)_j(k+1)_j}{(-k-1)_j\\,j!}\\,n^j,\n\\qquad\n(x)_j=\\prod_{t=0}^{j-1}(x+t).\n\\]\n\n证明对每一对这样的指标，都存在整数 \\(a\\) 使 \\(a=A(n,k)\\)。\\(a\\) 为奇数当且仅当 \\(n\\) 为偶数，或者 \\(n\\) 为奇数且存在正整数 \\(e\\) 使 \\(k+2=2^e\\)。",
+          "title": "Luschny 的超几何阵列奇偶性猜想（OEIS A323206）",
+          "value": "该猜想刻画双参数阵列中的所有奇数元素。Lean 目标显式表达整性并包含两个指标取零的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Luschny"
+        ],
+        "locator": "OEIS A323206, revision 52, sole conjecture in COMMENTS (%C) and array definition in NAME (%N).",
+        "path": "README.md",
+        "prior_credit": "Peter Luschny posed the conjecture in OEIS A323206. TrureTuring proves the full claim in D5.S1.Recurrence.Invariants.LuschnyA323206Parity.result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "revision": "f0218ab13556fecf1675d9fc512bd0d58ceadd12",
+        "sha256": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d"
+      },
+      "state": "preparing",
+      "target_digest": "63e4ed1a18b0dc789d6f3f833a495420ea4ecd3d3246c8e2159e0abcf404c518"
+    }
+  }
 }
