@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal binders admit n = 0 and k = 0, including the pair with both entries zero.",
+      "clause": "natural-indices",
+      "conclusion": "The integer value and its parity equivalence are asserted for every pair of natural indices.",
+      "definitions": "The array is indexed by n and k. Ascending antidiagonal order only describes how OEIS lists its entries.",
+      "dependencies": "The domain uses Lean natural numbers. Neither a Catalan parity lemma nor an enumeration condition enters these binders.",
+      "hypotheses": "Membership in the natural numbers expresses the entire domain condition for n and k in the source.",
+      "nonvacuity": "The pair n = k = 0 is admitted by the binders and appears as the first entry in the OEIS table.",
+      "quantifiers": "The source quantifies over the two independent nonnegative indices n and k across the full square array.",
+      "scope_and_credit": "The NAME line is Peter Luschny’s full-array scope. The later Trureturing theorem uses the same quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes its constant term when k = 0. That term is also the surviving term when n = 0.",
+      "clause": "terminating-array",
+      "conclusion": "Summing the rational coefficients times the corresponding powers n^j gives exactly wishpool_A323206 n k.",
+      "definitions": "The coefficient has rising-factorial numerator parameters −k and k+1 and lower parameter −k−1 with j factorial.",
+      "dependencies": "Target.lean imports Mathlib for ordinaryHypergeometricCoefficient, the finite sum and operations on rationals.",
+      "hypotheses": "The degree restriction is built into the sum. The terminating interpretation of NAME needs no convergence restriction on n.",
+      "nonvacuity": "Finset.range (k + 1) is nonempty for every natural k and contributes j = 0 in every column.",
+      "quantifiers": "For each pair of natural indices, the summation has one term for every j between zero and k inclusive.",
+      "scope_and_credit": "Luschny’s NAME defines the array. The dossier and Trureturing lines 43–46 record its terminating interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 or k = 0 the integer value is 1, consistent with the zeroth term and the entries in OEIS EXAMPLE.",
+      "clause": "integer-witness",
+      "conclusion": "The conjunction proves existence of an integer value whose parity satisfies both directions of the classification.",
+      "definitions": "The equality identifies the rational image of the integer a with the rational value of the terminating sum.",
+      "dependencies": "The obligation uses the standard ℤ-to-ℚ cast. The cited result supplies z n k and its cast equality in line 351.",
+      "hypotheses": "Integrality belongs in the conclusion under the two natural index binders. There is no integrality premise.",
+      "nonvacuity": "Existence of the witness is required even in the case of an even result, exemplified by OEIS entry n = k = 1.",
+      "quantifiers": "For each independently chosen n and k the target requires an integer witness, with its scope extending through the parity clause.",
+      "scope_and_credit": "The witness makes integrality explicit for Luschny’s integer array. Trureturing proves this witness for every index pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the even branch applies. For k = 0 the odd branch can use e = 1 since k + 2 = 2.",
+      "clause": "parity-equivalence",
+      "conclusion": "The Lean Iff includes both implications. Its disjunction combines Even n with the entire odd-and-power-of-two branch.",
+      "definitions": "Odd a refers to the cast-equal integer. Even n and Odd n refer to the natural first index.",
+      "dependencies": "The target uses arithmetic and standard parity predicates. The cited result supplies odd_z_iff to discharge the equivalence.",
+      "hypotheses": "The sole extra condition in the odd-index branch is a natural exponent e with 0 < e and k + 2 = 2 ^ e.",
+      "nonvacuity": "The OEIS table at n = 1 exhibits an even value at k = 1 and an odd value at k = 2, and also includes even rows.",
+      "quantifiers": "The equivalence is asserted for the integer a at each pair n and k. The exponent is existential within the odd branch.",
+      "scope_and_credit": "Peter Luschny states this if and only if in COMMENTS. Trureturing proves the same claim with exponent e in place of source j.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the range has only j = 0. At n = 0 the zeroth power is one and the positive-degree powers vanish.",
+      "clause": "rational-zero-conventions",
+      "conclusion": "The finite expression includes a constant coefficient of one and is well defined even at the zero boundaries.",
+      "definitions": "The rising factorial of order zero is an empty product, and Lean’s rational natural-exponent power has x^0 equal to one.",
+      "dependencies": "The frozen target relies on Mathlib’s ordinary hypergeometric coefficient, rising factorial and natural powers over ℚ.",
+      "hypotheses": "The base n is cast to ℚ before exponentiation. The stated conventions do not impose any extra hypothesis on n or k.",
+      "nonvacuity": "The array contains the (0, 0) entry, where both conventions are used and the OEIS example gives one.",
+      "quantifiers": "The zero conventions apply to the degree-zero term for all natural n and k, including n or k equal to zero.",
+      "scope_and_credit": "The conventions make the terminating reading of the OEIS NAME explicit, as recorded in the Trureturing dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When j = 0 there are no lower-parameter factors and the rising factorial and 0! are both one.",
+      "clause": "denominator-range",
+      "conclusion": "The displayed division uses a nonzero denominator for every term, so the rational expression has its ordinary arithmetic meaning.",
+      "definitions": "The denominator is the product of the lower rising factorial (−k−1)_j and the factorial j! over the rationals.",
+      "dependencies": "Finset.range (k + 1) supplies the bound j ≤ k. The coefficient uses Mathlib’s rational division and rising factorial.",
+      "hypotheses": "The bound t < j ≤ k gives −k−1+t ≤ −2 for every factor present, and the factorial is a nonzero positive integer.",
+      "nonvacuity": "The constant term always occurs, and for k ≥ 1 the term j = 1 tests the lower parameter −k−1 directly.",
+      "quantifiers": "For each included degree j the lower rising factorial has t ranging from zero to j−1, with j at most k.",
+      "scope_and_credit": "The denominator check justifies the finite interpretation of Luschny’s NAME, matching the dossier and the frozen definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a463ed7d50c1fd336d89c2253f1c53452908889de8d8c6c23f44e668629e42b",
+  "repository": "lean4human/L4H-20261210-150904-5AB4-luschny-a323206-parity",
+  "reviewer_operation": "site-review-dRNy5rjLZDBT7Np9K8XuyJkK4lR_ppQwWzb23Wyujbg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A323206 revision 52 has one conjecture, in COMMENTS, and NAME gives its two nonnegative indices and hypergeometric array. The frozen excerpts and Lean fragments jointly cover the finite coefficient definition, the two universal binders, the integer witness, the full parity equivalence with a positive exponent, zero conventions and nonzero denominators. FORMULA, EXAMPLE and CROSSREFS provide identities, examples and related sequences. The saved reference with role prior-solution credits Trureturing’s later full proof at its fixed Lean declaration.",
+  "source_digest": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d",
+  "target_id": "proposition"
+}

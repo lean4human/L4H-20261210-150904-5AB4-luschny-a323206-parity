@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers \\(n,k\\)",
+      "id": "natural-indices",
+      "lean_fragment": "∀ (n : ℕ) (k : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nA(n,k)=\\sum_{j=0}^{k}\\frac{(-k)_j(k+1)_j}{(-k-1)_j\\,j!}\\,n^j,\n\\qquad\n(x)_j=\\prod_{t=0}^{j-1}(x+t).\n\\]",
+      "id": "terminating-array",
+      "lean_fragment": "noncomputable def wishpool_A323206 (n k : ℕ) : ℚ :=\n  ∑ j ∈ Finset.range (k + 1),\n    ordinaryHypergeometricCoefficient (-(k : ℚ)) ((k : ℚ) + 1)\n      (-(k : ℚ) - 1) j * (n : ℚ) ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every such pair there is an integer \\(a\\) with \\(a=A(n,k)\\).",
+      "id": "integer-witness",
+      "lean_fragment": "∃ a : ℤ,\n    (a : ℚ) = wishpool_A323206 n k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This integer is odd if and only if \\(n\\) is even, or \\(n\\) is odd and \\(k+2=2^e\\) for some positive integer \\(e\\).",
+      "id": "parity-equivalence",
+      "lean_fragment": "(Odd a ↔ Even n ∨ (Odd n ∧ ∃ e : ℕ, 0 < e ∧ k + 2 = 2 ^ e))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both indices may be zero. The sum is taken in \\(\\mathbb{Q}\\). The empty product \\((x)_0\\) and \\(0^0\\) equal \\(1\\).",
+      "id": "rational-zero-conventions",
+      "lean_fragment": "noncomputable def wishpool_A323206 (n k : ℕ) : ℚ :=\n  ∑ j ∈ Finset.range (k + 1),\n    ordinaryHypergeometricCoefficient (-(k : ℚ)) ((k : ℚ) + 1)\n      (-(k : ℚ) - 1) j * (n : ℚ) ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(0\\le t<j\\le k\\), the factor \\(-k-1+t\\) is nonzero, so every displayed denominator is defined.",
+      "id": "denominator-range",
+      "lean_fragment": "noncomputable def wishpool_A323206 (n k : ℕ) : ℚ :=\n  ∑ j ∈ Finset.range (k + 1),\n    ordinaryHypergeometricCoefficient (-(k : ℚ)) ((k : ℚ) + 1)\n      (-(k : ℚ) - 1) j * (n : ℚ) ^ j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0218ab13556fecf1675d9fc512bd0d58ceadd12",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean formulation gives the terminating sum, an integer witness for each value, and the parity equivalence for all natural index pairs.",
+      "credit": "Peter Luschny posed the conjecture in OEIS A323206. The later Trureturing result proves the full statement at the fixed revision cited in the saved references.",
+      "motivation": "The conjecture classifies the parity of every entry in the two-parameter OEIS A323206 array.",
+      "statement": "For nonnegative integers \\(n,k\\), define the entry of the OEIS A323206 array by the terminating sum\n\n\\[\nA(n,k)=\\sum_{j=0}^{k}\\frac{(-k)_j(k+1)_j}{(-k-1)_j\\,j!}\\,n^j,\n\\qquad\n(x)_j=\\prod_{t=0}^{j-1}(x+t).\n\\]\n\nProve that for every such pair there is an integer \\(a\\) with \\(a=A(n,k)\\). This integer is odd if and only if \\(n\\) is even, or \\(n\\) is odd and \\(k+2=2^e\\) for some positive integer \\(e\\).",
+      "title": "Luschny’s hypergeometric array parity conjecture (OEIS A323206)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题定义截断超几何和，对每对自然数指标给出整数见证，并刻画该整数何时为奇数。",
+      "credit": "Peter Luschny 在 OEIS A323206 提出猜想。已保存的引文所指向的 Trureturing 固定声明给出了完整证明。",
+      "motivation": "该猜想给出 OEIS A323206 双参数阵列中每个元素的奇偶性判据。",
+      "statement": "对非负整数 \\(n,k\\)，用下列有限和定义 OEIS A323206 阵列的元素\n\n\\[\nA(n,k)=\\sum_{j=0}^{k}\\frac{(-k)_j(k+1)_j}{(-k-1)_j\\,j!}\\,n^j,\n\\qquad\n(x)_j=\\prod_{t=0}^{j-1}(x+t).\n\\]\n\n证明对每一对这样的指标，都存在整数 \\(a\\) 使 \\(a=A(n,k)\\)。\\(a\\) 为奇数当且仅当 \\(n\\) 为偶数，或者 \\(n\\) 为奇数且存在正整数 \\(e\\) 使 \\(k+2=2^e\\)。",
+      "title": "Luschny 的超几何阵列奇偶性猜想（OEIS A323206）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150904-5AB4-luschny-a323206-parity",
+  "review_scope": {
+    "boundary_cases": "Both zero indices are admitted. The degree-zero term is one, and k = 0 gives k + 2 = 2, which qualifies with exponent one.",
+    "correspondence": {
+      "conclusion": "For every pair, an integer with the stated rational value is odd exactly in the even-n branch or the odd-n branch with k + 2 a positive power of two.",
+      "correspondence": "The Lean finite range includes degree k, the cast equality expresses integrality, and the Iff preserves the grouping and positive exponent.",
+      "definitions": "The finite hypergeometric definition has upper parameters −k and k+1, lower parameter −k−1, and terms of degree zero through k.",
+      "hypotheses": "Both indices are natural numbers, so zero is allowed. Each finite coefficient is defined over the rationals.",
+      "reviewer": "site-review-dRNy5rjLZDBT7Np9K8XuyJkK4lR_ppQwWzb23Wyujbg",
+      "scope": "The proposition covers the entire array of A323206 in the source. Related sequences and broader modulus questions are outside this claim.",
+      "source_statement": "OEIS A323206 revision 52 NAME fixes the array and domain. The sole COMMENTS conjecture classifies its odd entries."
+    },
+    "dependencies": "The target imports Mathlib for ordinary hypergeometric coefficients and standard rational, finite sum and parity operations. The proof separately uses the pinned Trureturing module.",
+    "domains": "The indices and exponent are natural numbers, with the exponent strictly positive where it occurs. The value has an integer witness and the sum is rational.",
+    "nonvacuity": "The source table includes (0, 0) with value 1, (1, 1) with value 2 and (1, 2) with value 5, so it exhibits both parity outcomes.",
+    "preparer": "site-publication-f0218ab13556fecf1675d9fc512bd0d58ceadd12",
+    "reviewer": "site-review-dRNy5rjLZDBT7Np9K8XuyJkK4lR_ppQwWzb23Wyujbg",
+    "source_sha256": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d",
+    "target_digest": "63e4ed1a18b0dc789d6f3f833a495420ea4ecd3d3246c8e2159e0abcf404c518"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Luschny"
+    ],
+    "locator": "OEIS A323206, revision 52, sole conjecture in COMMENTS (%C) and array definition in NAME (%N).",
+    "path": "README.md",
+    "prior_credit": "Peter Luschny posed the conjecture in OEIS A323206. TrureTuring proves the full claim in D5.S1.Recurrence.Invariants.LuschnyA323206Parity.result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "f0218ab13556fecf1675d9fc512bd0d58ceadd12",
+    "sha256": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d"
+  },
+  "source_digest": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d",
+  "sources": {
+    "README.md": {
+      "sha256": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def wishpool_A323206 (n k : ℕ) : ℚ :=\n  ∑ j ∈ Finset.range (k + 1),\n    ordinaryHypergeometricCoefficient (-(k : ℚ)) ((k : ℚ) + 1)\n      (-(k : ℚ) - 1) j * (n : ℚ) ^ j\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (k : ℕ), ∃ a : ℤ,\n    (a : ℚ) = wishpool_A323206 n k ∧\n      (Odd a ↔ Even n ∨ (Odd n ∧ ∃ e : ℕ, 0 < e ∧ k + 2 = 2 ^ e))\n",
+    "state": "preparing",
+    "target_digest": "63e4ed1a18b0dc789d6f3f833a495420ea4ecd3d3246c8e2159e0abcf404c518"
+  },
+  "target_id": "proposition"
+}
