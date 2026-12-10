@@ -24,6 +24,30 @@
           "value": "该猜想刻画双参数阵列中的所有奇数元素。Lean 目标显式表达整性并包含两个指标取零的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Both zero indices are admitted. The degree-zero term is one, and k = 0 gives k + 2 = 2, which qualifies with exponent one.",
+        "correspondence": {
+          "conclusion": "For every pair, an integer with the stated rational value is odd exactly in the even-n branch or the odd-n branch with k + 2 a positive power of two.",
+          "correspondence": "The Lean finite range includes degree k, the cast equality expresses integrality, and the Iff preserves the grouping and positive exponent.",
+          "definitions": "The finite hypergeometric definition has upper parameters −k and k+1, lower parameter −k−1, and terms of degree zero through k.",
+          "hypotheses": "Both indices are natural numbers, so zero is allowed. Each finite coefficient is defined over the rationals.",
+          "reviewer": "site-review-dRNy5rjLZDBT7Np9K8XuyJkK4lR_ppQwWzb23Wyujbg",
+          "scope": "The proposition covers the entire array of A323206 in the source. Related sequences and broader modulus questions are outside this claim.",
+          "source_statement": "OEIS A323206 revision 52 NAME fixes the array and domain. The sole COMMENTS conjecture classifies its odd entries."
+        },
+        "dependencies": "The target imports Mathlib for ordinary hypergeometric coefficients and standard rational, finite sum and parity operations. The proof separately uses the pinned Trureturing module.",
+        "domains": "The indices and exponent are natural numbers, with the exponent strictly positive where it occurs. The value has an integer witness and the sum is rational.",
+        "evidence": {
+          "audit_sha256": "4ddc2f05c0c4fa8910723be5c384bfe0eace8cb74fdb43945bcdd529e86c3db4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a463ed7d50c1fd336d89c2253f1c53452908889de8d8c6c23f44e668629e42b"
+        },
+        "nonvacuity": "The source table includes (0, 0) with value 1, (1, 1) with value 2 and (1, 2) with value 5, so it exhibits both parity outcomes.",
+        "preparer": "site-publication-f0218ab13556fecf1675d9fc512bd0d58ceadd12",
+        "reviewer": "site-review-dRNy5rjLZDBT7Np9K8XuyJkK4lR_ppQwWzb23Wyujbg",
+        "source_sha256": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d",
+        "target_digest": "63e4ed1a18b0dc789d6f3f833a495420ea4ecd3d3246c8e2159e0abcf404c518"
+      },
       "source": {
         "authors": [
           "Peter Luschny"
@@ -34,7 +58,7 @@
         "revision": "f0218ab13556fecf1675d9fc512bd0d58ceadd12",
         "sha256": "d5c1060889756587c5003aad4eb76ab127e36c8d16b12633a04613c091c6c17d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63e4ed1a18b0dc789d6f3f833a495420ea4ecd3d3246c8e2159e0abcf404c518"
     }
   }
